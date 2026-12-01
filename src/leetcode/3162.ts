@@ -4,7 +4,7 @@
  * @param {number} k
  * @return {number}
  */
-const numberOfPairs = (nums1, nums2, k) => {
+const numberOfPairs = (nums1: number[], nums2: number[], k: number): number => {
   let n = 0;
   for (const i of nums1) {
     for (const j of nums2) {

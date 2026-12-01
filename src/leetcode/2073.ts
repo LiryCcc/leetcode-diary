@@ -4,7 +4,7 @@
  * @return {number}
  */
 
-const timeRequiredToBuy = (tickets, k) => {
+const timeRequiredToBuy = (tickets: number[], k: number): number => {
   let ans = 0;
   for (let i = 0; i < tickets.length; i++) {
     if (i <= k) {

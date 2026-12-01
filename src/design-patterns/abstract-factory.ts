@@ -1,5 +1,12 @@
+type UserRole = 'superAdmin' | 'admin' | 'editor';
+type UserPage = 'home' | number;
+
 class User {
-  constructor(name, role, pages) {
+  name: string;
+  role: UserRole;
+  pages: UserPage[];
+
+  constructor(name: string, role: UserRole, pages: UserPage[]) {
     this.name = name;
     this.role = role;
     this.pages = pages;
@@ -14,10 +21,10 @@ class User {
 }
 
 class SuperAdmin extends User {
-  constructor(name) {
+  constructor(name: string) {
     super(name, 'superAdmin', ['home', 1, 2, 3]);
   }
-  dataShow() {
+  override dataShow() {
     console.log('superAdmin-dataShow');
   }
   addRight() {}
@@ -25,20 +32,20 @@ class SuperAdmin extends User {
 }
 
 class Admin extends User {
-  constructor(name) {
+  constructor(name: string) {
     super(name, 'admin', ['home', 1, 2]);
   }
   addUser() {}
-  dataShow() {
+  override dataShow() {
     console.log('admin-dataShow');
   }
 }
 
 class Editor extends User {
-  constructor(name) {
+  constructor(name: string) {
     super(name, 'editor', ['home', 1]);
   }
-  dataShow() {
+  override dataShow() {
     console.log('editor-dataShow');
   }
 }
@@ -46,7 +53,7 @@ class Editor extends User {
 /**
  * 根据传入的职责，return响应的类
  */
-function getAbstractUserFactory(role) {
+const getAbstractUserFactory = (role: UserRole) => {
   switch (role) {
     case 'superAdmin':
       return SuperAdmin;
@@ -58,7 +65,7 @@ function getAbstractUserFactory(role) {
     default:
       throw new Error('错误');
   }
-}
-let UserClass = getAbstractUserFactory('editor');
+};
+const UserClass = getAbstractUserFactory('editor');
 // console.log(UserClass)
-let _user = new UserClass('liry');
+const _user = new UserClass('liry');

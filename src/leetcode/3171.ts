@@ -4,7 +4,7 @@
  * @return {number}
  */
 
-const minimumDifference = (n, k) => {
+const minimumDifference = (n: number[], k: number): number => {
   const l = n.length;
   const bmp = new Array(31).fill(-1);
   let r = Number.MAX_SAFE_INTEGER;

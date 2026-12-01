@@ -25,13 +25,13 @@
         };
       };
 
-      function log() {
+      const log = () => {
         console.log('上传浏览数据');
-      }
+      };
 
-      function render() {
+      const render = () => {
         console.log('页面处理逻辑');
-      }
+      };
 
       render = render.before(log);
 

@@ -4,13 +4,19 @@
  * 创建user的工厂
  */
 
+type UserRole = 'superAdmin' | 'admin' | 'user';
+type UserPage = 'home' | number;
+
 // 每种用户只能看见特定的页面
 class User {
-  constructor(role, pages) {
+  role: UserRole;
+  pages: UserPage[];
+
+  constructor(role: UserRole, pages: UserPage[]) {
     this.role = role;
     this.pages = pages;
   }
-  static UserFactory = (role) => {
+  static UserFactory = (role: UserRole): User => {
     switch (role) {
       case 'superAdmin':
         return new User('superAdmin', ['home', 1, 2, 3]);

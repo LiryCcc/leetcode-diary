@@ -4,10 +4,12 @@ class Star {
   }
 }
 class StarProxy {
+  superStar: Star;
+
   constructor() {
     this.superStar = new Star();
   }
-  talk(price) {
+  talk(price: number) {
     if (price >= 10000) {
       this.superStar.play();
     } else {

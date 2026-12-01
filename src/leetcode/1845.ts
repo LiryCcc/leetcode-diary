@@ -41,19 +41,24 @@
 import { MinPriorityQueue } from 'datastructures-js';
 
 class SeatManager {
-  constructor(num) {
-    this.a = new MinPriorityQueue();
+  #a = new MinPriorityQueue<number>();
+
+  constructor(num: number) {
     for (let i = 0; i < num; i++) {
-      this.a.enqueue(i);
+      this.#a.enqueue(i);
     }
   }
 
-  reserve() {
-    return this.a.dequeue().element + 1;
+  reserve(): number {
+    const seat = this.#a.dequeue();
+    if (seat === null) {
+      throw new Error('没有可预约的座位');
+    }
+    return seat + 1;
   }
 
-  unreserve(seat) {
-    this.a.enqueue(seat - 1);
+  unreserve(seat: number): void {
+    this.#a.enqueue(seat - 1);
   }
 }
 

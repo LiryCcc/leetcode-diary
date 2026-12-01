@@ -1,4 +1,4 @@
-function getSmallestString(s: string) {
+const getSmallestString = (s: string) => {
   const res = s.split('');
   for (let i = 0; i + 1 < s.length; i++) {
     if (Number(s[i]) % 2 === Number(s[i + 1]) % 2 && Number(s[i + 1]) < Number(s[i])) {
@@ -7,6 +7,6 @@ function getSmallestString(s: string) {
     }
   }
   return '';
-}
+};
 
 export default getSmallestString;

@@ -28,14 +28,14 @@ function solution(nums: number[]): number {
   return res;
 }
 
-function generateRandomArray(length: number, min: number, max: number) {
+const generateRandomArray = (length: number, min: number, max: number) => {
   const result = [];
   for (let i = 0; i < length; i++) {
     const randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
     result.push(randomNum);
   }
   return result;
-}
+};
 
 describe('solution', () => {
   it('should return the number of subarrays with distinct elements', () => {

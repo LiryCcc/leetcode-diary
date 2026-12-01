@@ -1,12 +1,15 @@
 const Singleton = (() => {
-  let instance = null;
+  let instance: User | null = null;
   class User {
-    constructor(name, age) {
+    name: string | undefined;
+    age: number | undefined;
+
+    constructor(name?: string, age?: number) {
       this.name = name;
       this.age = age;
     }
   }
-  return (name, age) => {
+  return (name?: string, age?: number) => {
     if (!instance) {
       instance = new User(name, age);
     }

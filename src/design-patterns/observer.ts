@@ -1,11 +1,13 @@
-class Sub {
+class Sub<Observer> {
+  observers: Observer[];
+
   constructor() {
     this.observers = [];
   }
-  add(observer) {
+  add(observer: Observer) {
     this.observers.push(observer);
   }
-  remove(observer) {
+  remove(observer: Observer) {
     this.observers = this.observers.filter((o) => o !== observer);
   }
   notify() {}

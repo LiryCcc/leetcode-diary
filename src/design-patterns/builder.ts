@@ -1,9 +1,15 @@
+interface Builder {
+  init(): void;
+  getData(): Promise<string>;
+  render(): void;
+}
+
 class Navbar {
   init() {
     console.log('navbar-init');
   }
   getData() {
-    return new Promise((resolve) => {
+    return new Promise<string>((resolve) => {
       setTimeout(() => {
         resolve('navbar-getData');
       }, 1000);
@@ -18,7 +24,7 @@ class List {
     console.log('List-init');
   }
   getData() {
-    return new Promise((resolve) => {
+    return new Promise<string>((resolve) => {
       setTimeout(() => {
         resolve('List-getData');
       }, 1000);
@@ -30,7 +36,7 @@ class List {
 }
 
 class Creator {
-  async startBuild(builder) {
+  async startBuild(builder: Builder) {
     await builder.init();
     await builder.getData();
     await builder.render();
@@ -38,5 +44,5 @@ class Creator {
 }
 
 const op = new Creator();
-op.startBuild(new List());
-op.startBuild(new Navbar());
+op.startBuild(new List()).catch(console.error);
+op.startBuild(new Navbar()).catch(console.error);

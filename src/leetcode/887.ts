@@ -1,5 +1,5 @@
-const superEggDrop = (K, N) => {
-  let dp = Array(K + 1).fill(0);
+const superEggDrop = (K: number, N: number): number => {
+  const dp: number[] = Array(K + 1).fill(0);
   let cnt = 0;
   while (dp[K] < N) {
     cnt++;

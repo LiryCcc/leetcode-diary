@@ -1,5 +1,5 @@
-const destCity = (paths) => {
-  const ca = new Set();
+const destCity = (paths: string[][]): string | undefined => {
+  const ca = new Set<string>();
   for (const p of paths) {
     ca.add(p[0]);
   }
@@ -8,6 +8,7 @@ const destCity = (paths) => {
       return p[1];
     }
   }
+  return undefined;
 };
 
 export default destCity;

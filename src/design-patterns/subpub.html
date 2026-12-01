@@ -19,12 +19,12 @@
           this.list.push(cb);
         }
       };
-      function a() {
+      const a = () => {
         console.log('a');
-      }
-      function b() {
+      };
+      const b = () => {
         console.log('b');
-      }
+      };
       PubSub.subscribe(a);
       PubSub.subscribe(b);
       PubSub.publish();

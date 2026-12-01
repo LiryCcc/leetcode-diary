@@ -1,11 +1,11 @@
-function generateRandomArray(length: number, min: number, max: number) {
+const generateRandomArray = (length: number, min: number, max: number) => {
   const result = [];
   for (let i = 0; i < length; i++) {
     const randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
     result.push(randomNum);
   }
   return result;
-}
+};
 
 function generateRandom2DArray(n: number, m: number, min: number, max: number): number[][] {
   if (min > max) {
